@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Leonida completion guide</title>
-<meta name="claude:search" content="Unofficial GTA 6 (Grand Theft Auto VI) companion app. A home screen shows your current chapter, next mission and what to do before it locks. Tabs hold story missions, a 100% tracker with counters, searchable PS5 and Xbox cheat codes with pins, and all 55 trophies. Coral sunset and teal bay artwork, bottom tab bar. Also known as a completion tracker, checklist or walkthrough app.">
+<meta name="claude:search" content="Unofficial GTA 6 (Grand Theft Auto VI) companion app. A home screen shows your current chapter, next mission and what to do before it locks. An interactive map shows collectibles, stunts, safes and robberies with hints and a found tracker. Tabs hold story missions, a 100% tracker with counters, searchable PS5 and Xbox cheat codes with pins, and all 55 trophies. Coral sunset and teal bay artwork, bottom tab bar. Also known as a completion tracker, checklist or walkthrough app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#07424d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leonida">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
@@ -43,12 +43,12 @@ input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(
 <div id="todo"></div>
 <div class="nums" id="nums"></div>
 <div id="near"></div>
-<h2>Collectible maps</h2><p>Free community maps, need internet: <a href="https://vice-city.app/map">vice-city.app</a> and <a href="https://gta6map.city/">gta6map.city</a>.</p>
+<h2>Find hidden things</h2><p><button data-go="map">Open the map</button></p><p>Other community maps, need internet: <a href="https://vice-city.app/map">vice-city.app</a> and <a href="https://gta6map.city/">gta6map.city</a>.</p>
 <details><summary>Backup, reset and sources</summary>
 <p id="save" role="status">Loading saved progress…</p>
 <p><label for="bk">Backup code. Copy it to another device, or paste one here and restore.</label></p><textarea id="bk" spellcheck="false"></textarea>
 <div class="pick" style="margin:8px 0 14px"><button id="mk">Make and copy code</button><button id="rs" class="q">Restore from code</button><button id="wipe" class="q">Reset all progress</button></div><p id="msg" role="status"></p>
-<p>Compiled December 27, 2026 from published guides, not tested in the game: <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">games.gg</a> and <a href="https://metaforge.app/gta-6/gta-6-100-percent-completion-checklist">MetaForge</a> (100%), <a href="https://timesaver.gg/blog/gta-6-missions">Timesaver missions</a> and <a href="https://timesaver.gg/blog/gta-6-trophy-list">trophies</a>, <a href="https://conquestcapped.com/guides/gta-6/missables/">ConquestCapped</a> (missables), <a href="https://beebom.com/gta-6-cheat-codes/">Beebom</a> and <a href="https://www.xboxygen.com/en/news-en/377153-gta-6-cheat-codes">Xboxygen</a> (cheats).</p><p>Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p></details>
+<p>Map pins, coastline and roads: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> by fbritoferreira and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, filtered and restyled here. Snapshot of December 27, 2026.</p><p>Compiled December 27, 2026 from published guides, not tested in the game: <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">games.gg</a> and <a href="https://metaforge.app/gta-6/gta-6-100-percent-completion-checklist">MetaForge</a> (100%), <a href="https://timesaver.gg/blog/gta-6-missions">Timesaver missions</a> and <a href="https://timesaver.gg/blog/gta-6-trophy-list">trophies</a>, <a href="https://conquestcapped.com/guides/gta-6/missables/">ConquestCapped</a> (missables), <a href="https://beebom.com/gta-6-cheat-codes/">Beebom</a> and <a href="https://www.xboxygen.com/en/news-en/377153-gta-6-cheat-codes">Xboxygen</a> (cheats).</p><p>Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p></details>
 </section>
 <section class="v" id="missions" hidden><h1>Missions</h1><p>Names in later chapters stay hidden until you reach them.</p><div id="ml"></div></section>
 <style>.req{padding:12px 0;border-bottom:1px solid var(--line)}.req>div{display:flex;gap:8px;align-items:center;margin-top:8px}.req input{flex:1}.req button{flex:none;min-width:48px}.req .b{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.req .b i{display:block;height:100%;width:0;background:var(--hot)}.req.d>b{text-decoration:line-through;opacity:.65}</style>
@@ -56,10 +56,30 @@ input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(
 <style>.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line)}.ch code{display:block;font:700 26px/1.35 system-ui,sans-serif;letter-spacing:5px;color:var(--hot);overflow-wrap:anywhere}</style>
 <section class="v" id="cheats" hidden><h1>Cheat codes</h1><p>Finish the story and unlock the cheat first. Bring up your phone, hold L1 + R1 (PS5) or LB + RB (Xbox), then enter the code. <b>Save first:</b> trophies and saving are reported off for that session.</p><label for="cq">Find a cheat</label><input id="cq" type="search" placeholder="tank, ammo, money"><div id="cl"></div></section>
 <section class="v" id="trophies" hidden><h1>Trophies</h1><div id="tl"></div></section>
+<style>
+#map{padding:0;position:fixed;inset:0 0 calc(61px + env(safe-area-inset-bottom,0px));overflow:hidden;background:#1b8f98;color-scheme:light;color:#07323b;--bg:#fff;--ink:#07323b;--soft:#d8f1ee;--line:#a9d5d1;--hot:#c42a4c;--mute:#3f646b}
+#mc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.mt{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;gap:8px;max-width:620px;margin:auto}.mt input{flex:1;background:#fff}
+.zm{position:absolute;right:10px;top:calc(66px + env(safe-area-inset-top,0px));display:grid;gap:8px}.zm button{width:48px;font-size:22px;padding:0}
+.pop{position:absolute;left:10px;right:10px;bottom:30px;max-width:620px;margin:auto;background:#fff;border-radius:14px;padding:16px;max-height:62%;overflow:auto;overscroll-behavior:contain}.pop h2{margin:0 44px 2px 0}.pop p{margin:6px 0 12px;overflow-wrap:anywhere}.pop .x{position:absolute;right:8px;top:8px;width:44px;padding:0;background:var(--soft);color:var(--ink)}
+.pop label.k{align-items:center;min-height:44px;padding:8px 0}.pop label.k span{flex:1}.pop label.k:has(:checked) b{text-decoration:none;opacity:1}.pop h3{margin:16px 0 0;font-size:16px}
+.hit{display:block;width:100%;text-align:left;background:none;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:400}
+.cr{position:absolute;left:0;bottom:0;background:#fffffff0;font-size:13px;padding:2px 8px;border-radius:0 8px 0 0}
+#mmsg{position:absolute;inset:40% 20px auto;text-align:center;color:#fff;font-weight:600}
+</style>
+<section id="map" hidden><h1 hidden>Map</h1>
+<canvas id="mc" tabindex="0" role="img" aria-label="Map of Leonida. Arrow keys move, plus and minus zoom. Use search for a list of places."></canvas>
+<div class="mt"><input id="mq" type="search" placeholder="Search places and hints" aria-label="Search the map"><button id="ml2">Layers</button></div>
+<div class="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+<div id="mmsg" role="status">Loading map…</div>
+<div class="cr">Data: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adapted</div>
+<div class="pop" id="pop" hidden></div>
+</section>
 </main>
-<style>#tabs{position:fixed;inset:auto 0 0;z-index:3;background:#07424d;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px max(4px,calc(50vw - 300px)) calc(4px + env(safe-area-inset-bottom,0px))}#tabs a{color:#cfe9e6;text-decoration:none;text-align:center;font-size:13px;font-weight:600;padding:6px 0;border-radius:10px;min-height:52px}#tabs a[aria-current]{background:#0f6370;color:#fff}#tabs svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<style>#tabs{position:fixed;inset:auto 0 0;z-index:3;background:#07424d;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px max(4px,calc(50vw - 300px)) calc(4px + env(safe-area-inset-bottom,0px))}#tabs a{color:#cfe9e6;text-decoration:none;text-align:center;font-size:13px;font-weight:600;padding:6px 0;border-radius:10px;min-height:52px}#tabs a[aria-current]{background:#0f6370;color:#fff}#tabs svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
 <nav id="tabs" aria-label="App sections">
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 00-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Map</a>
 <a href="#missions"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>Missions</a>
 <a href="#hundred"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>100%</a>
 <a href="#cheats"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Cheats</a>
@@ -204,7 +224,7 @@ TS=`29|Just Like Paradise|Bronze|Complete Gone Fishing
 const XC=[0,0,0,1,2,3],TIP=["Tourist Trap is the biggest lockout in the game. Pocket cash and checking are wiped, so put $5,000 in Family Savings.","After Moses, he buys stolen cars. Coffee Break opens pawn shop robberies and Bret's hunts (Jason only). Checking Out appears at $15,000 in BuckMe checking.","Credit Check opens bank and Payday Loan jobs plus the Dye Pack Jammer. Yasmani's Jewelry Jobs opens jewelry stores. Sell loot as you go.","The optional mission That's Where The Money Is… opens the eight bank vaults. Finish timed side jobs before Sunset.","Save in a spare slot before accepting the Meet Abe prompt, which begins the finale."];
 let k=0;const CH=M.map(([h,s])=>({h,a:s.split('|').map(m=>['m'+(++k),m])}));
 const reqs=R.flatMap(g=>g[1]),KEY='leonida-progress',RID=Object.fromEntries(reqs.map(r=>[r[0],r]));
-const OK=/^(m\d+|x\d+|t\d+|r\d+|c[UDLR]+)$/;
+const OK=/^(f-[a-z]+|m\d+|x\d+|t\d+|r\d+|c[UDLR]+)$/;
 let S={},db=null,col='',chain=Promise.resolve(),shown=new Set(),only=false,arm=0;
 const cnt=p=>Object.keys(S).filter(i=>i[0]===p&&S[i]).length;
 const cur=()=>{const i=CH.findIndex(c=>c.a.some(([d])=>!S[d]));return i<0?5:i};
@@ -214,7 +234,8 @@ const shut=c=>c.h.split(':')[0];
 function missions(){
  const n=cur();$('ml').innerHTML=CH.map((c,i)=>{const done=c.a.filter(([d])=>S[d]).length,hid=i>n&&!shown.has(i)&&!done;
  return `<details data-i="${i}"${i===n?' open':''}><summary>${hid?shut(c):c.h} (${done} of ${c.a.length})</summary>${hid?`<p><button class="q" data-show="${i}">Show mission names</button></p>`:`<button class="q" data-ch="${i}">Mark whole chapter done</button>`+c.a.map(([d,m])=>box(d,m,N[m])).join('')+X.filter((_,j)=>XC[j]===i).map(([h,a])=>`<h2>${h.replace(/ \(Chapter 1\)/,'')}</h2>`+a.map(q=>box(...q)).join('')).join('')}</details>`}).join('');ticks($('ml'))}
-$('rl').innerHTML=R.map(([h,a])=>`<div class="grp"><h2>${h}</h2>`+a.map(([id,nm,t,w,s])=>`<div class="req" id="q${id}"><b>${E(nm)}</b><small>${E(s)}. Need ${t.toLocaleString('en-US')}, worth ${w}%</small><div class="b"><i></i></div><div><button class="q" data-r="${id}" data-d="-1" aria-label="${E(nm)}: remove ${t>=1e5?1000:1}">−</button><input type="number" inputmode="numeric" min="0" max="999999" id="${id}" aria-label="${E(nm)} count" placeholder="0"><button class="q" data-r="${id}" data-d="1" aria-label="${E(nm)}: add ${t>=1e5?1000:1}">${t>=1e5?'+1k':'+'}</button><button data-r="${id}" data-d="max" aria-label="Set ${E(nm)} to done">Max</button></div></div>`).join('')+'</div>').join('');
+const SHOW={r3:['gang'],r4:['bank'],r5:['payday'],r6:['smash'],r7:['store'],r11:['bank'],r8:['gang','flamingo'],r9:['smash','fence'],r10:['bank','payday'],r13:['treasure'],r14:['card'],r15:['waink'],r16:['underwater'],r17:['magazine','bookswap'],r18:['meditation'],r19:['flamingo'],r20:['playlist'],r21:['magazine','watch'],r22:['race'],r24:['range'],r25:['arcade'],r26:['arcade'],r27:['arcade'],r28:['hoop'],r29:['drone'],r30:['stunt','bridge','knife','basejump'],r32:['bret'],r34:['weapon'],r35:['hunting']};
+$('rl').innerHTML=R.map(([h,a])=>`<div class="grp"><h2>${h}</h2>`+a.map(([id,nm,t,w,s])=>`<div class="req" id="q${id}"><b>${E(nm)}</b><small>${E(s)}. Need ${t.toLocaleString('en-US')}, worth ${w}%</small><div class="b"><i></i></div><div><button class="q" data-r="${id}" data-d="-1" aria-label="${E(nm)}: remove ${t>=1e5?1000:1}">−</button><input type="number" inputmode="numeric" min="0" max="999999" id="${id}" aria-label="${E(nm)} count" placeholder="0"><button class="q" data-r="${id}" data-d="1" aria-label="${E(nm)}: add ${t>=1e5?1000:1}">${t>=1e5?'+1k':'+'}</button><button data-r="${id}" data-d="max" aria-label="Set ${E(nm)} to done">Max</button>${SHOW[id]?`<button class="q" data-map="${id}" aria-label="Show ${E(nm)} on the map">Map</button>`:''}</div></div>`).join('')+'</div>').join('');
 const tr=s=>s.split('\n').map(l=>{const[i,a,b,c]=l.split('|');return box('t'+i,a,b+'. '+c)}).join('');
 $('tl').innerHTML=tr(T)+`<details><summary>Story trophies (12, names hint at the plot)</summary>${tr(TS)}</details>`;
 $('pick').innerHTML=CH.map((c,i)=>`<button data-at="${i}">${shut(c)}</button>`).join('')+'<button data-at="5">Finished it</button>';
@@ -241,6 +262,7 @@ function paint(){
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},say=t=>$('save').textContent=t;
 function put(id,v){if(v)S[id]=v;else delete S[id];if(db)chain=chain.then(()=>db.doc(col+'/'+id).set({v:v||0})).then(()=>say('Progress saved to your account')).catch(()=>say('A change did not save to your account. It is kept on this device.'))}
 const done=()=>{local();paint()};
+const val=(i,v)=>i.startsWith('f-')?String(v||'').split(',').filter(x=>/^[\w-]+$/.test(x)).join(','):clamp(v);
 const clamp=v=>Math.max(0,Math.min(999999,Math.floor(+v||0)));
 document.addEventListener('change',e=>{const i=e.target.id.replace(/^h-/,'');if(!OK.test(i))return;const c=cur();put(i,e.target.type==='checkbox'?(e.target.checked?1:0):clamp(e.target.value));done();if(cur()!==c)missions()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
@@ -250,21 +272,111 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(D.show){shown.add(+D.show);missions();document.querySelector(`details[data-i="${D.show}"]`).open=true}
  else if(D.r){const r=RID[D.r],s=r[2]>=1e5?1000:1;put(r[0],D.d==='max'?r[2]:clamp((S[r[0]]||0)+s*D.d));done()}
  else if(D.pin){put(D.pin,S[D.pin]?0:1);local();cheats()}
+ else if(D.map)showOn(D.map);
  else if(D.go)location.hash=D.go});
 $('left').onclick=()=>{only=!only;$('left').textContent=only?'Show everything':"Show only what's left";$('left').setAttribute('aria-pressed',only);paint()};
 $('cq').addEventListener('input',cheats);
 $('mk').onclick=async()=>{$('bk').value=btoa(JSON.stringify(S));try{await navigator.clipboard.writeText($('bk').value);$('msg').textContent='Code copied.'}catch{$('bk').select();$('msg').textContent='Code ready. Select it and copy.'}};
-$('rs').onclick=()=>{try{const o=JSON.parse(atob($('bk').value.trim()));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let c=0;for(const i in o)if(OK.test(i)&&clamp(o[i])){put(i,clamp(o[i]));c++}done();missions();cheats();$('msg').textContent=`Restored ${c} items.`}catch{$('msg').textContent='That code is not readable. Copy the whole code and try again.'}};
+$('rs').onclick=()=>{try{const o=JSON.parse(atob($('bk').value.trim()));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let c=0;for(const i in o)if(OK.test(i)&&val(i,o[i])){put(i,val(i,o[i]));c++}done();missions();cheats();$('msg').textContent=`Restored ${c} items.`}catch{$('msg').textContent='That code is not readable. Copy the whole code and try again.'}};
 $('wipe').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('wipe').textContent='Reset all progress'},5000);$('wipe').textContent='Tap again to erase everything';return}clearTimeout(arm);arm=0;$('wipe').textContent='Reset all progress';for(const i of Object.keys(S))put(i,0);done();missions();cheats();$('msg').textContent='Progress erased.'};
-const TAB=['home','missions','hundred','cheats','trophies'];
-function go(){const h=location.hash.slice(1),t=TAB.includes(h)?h:'home';for(const i of TAB)$(i).hidden=i!==t;document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+// ---- map ----
+const LINK={flamingo:'r19',underwater:'r16',waink:'r15',hoop:'r28',stunt:'r30',bridge:'r30',knife:'r30',basejump:'r30',drone:'r29',bank:'r4',payday:'r5',smash:'r6',store:'r7',gang:'r3',bret:'r32'};
+const cv=$('mc'),cx2=cv.getContext('2d'),MK='leonida-map';
+let G=null,loading=false,V={x:445,y:490,z:0},on=new Set(['flamingo','underwater']),hide=false,sel=null,cl=null,raf=0,WW=0,HH=0,fd={},mode='';
+try{const o=JSON.parse(localStorage.getItem(MK));if(o&&Array.isArray(o.on)&&[o.x,o.y,o.z].every(Number.isFinite)){V={x:o.x,y:o.y,z:o.z};on=new Set(o.on);hide=!!o.hide}}catch{}
+let keepT=0;const keepView=()=>{clearTimeout(keepT);keepT=setTimeout(()=>{try{localStorage.setItem(MK,JSON.stringify({...V,on:[...on],hide}))}catch{}},400)};
+const found=k=>{const s=S['f-'+k]||'';if(!fd[k]||fd[k].s!==s)fd[k]={s,set:new Set(s?s.split(','):[])};return fd[k].set};
+const ZMAX=70,zmin=()=>Math.min(WW/390,HH/560)*.9,W2=(x,y)=>[(x-V.x)*V.z+WW/2,(y-V.y)*V.z+HH/2];
+function lim(){V.z=Math.max(zmin(),Math.min(ZMAX,V.z));V.x=Math.max(190,Math.min(610,V.x));V.y=Math.max(215,Math.min(775,V.y))}
+function zoom(f,px=WW/2,py=HH/2){const wx=(px-WW/2)/V.z+V.x,wy=(py-HH/2)/V.z+V.y;V.z*=f;lim();V.x=wx-(px-WW/2)/V.z;V.y=wy-(py-HH/2)/V.z;lim();draw()}
+function shapes(d){
+ const q=d.q,CH=64,mk=()=>new Map();
+ const trace=(p,r,close)=>{let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x/q,y/q):p.moveTo(x/q,y/q)}if(close)p.closePath()};
+ const area=a=>{const p=new Path2D();for(const g of a)for(const r of g)trace(p,r,true);return p};
+ const road=a=>{const m=mk();for(const r of a){const c=(r[0]/q/CH|0)+','+(r[1]/q/CH|0);let e=m.get(c);if(!e)m.set(c,e={p:new Path2D(),a:1e9,b:1e9,c:-1e9,d:-1e9});let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];e.a=Math.min(e.a,x/q);e.c=Math.max(e.c,x/q);e.b=Math.min(e.b,y/q);e.d=Math.max(e.d,y/q)}trace(e.p,r)}return[...m.values()]};
+ for(const k of['land','shallow','urban','park','sand'])d[k]=area(d[k]||[]);
+ for(const k of['highway','main','street','minor'])d[k]=road(d[k]||[]);
+ d.by={};for(const k of d.kinds){d.by[k.k]=k;k.ids=new Set(k.p.map(p=>p[0]));for(const p of k.p)p.k=k}
+ return d}
+async function loadMap(){
+ if(G||loading)return;loading=true;$('mmsg').hidden=false;$('mmsg').textContent='Loading map…';
+ try{const r=await fetch('map.json');if(!r.ok)throw 0;G=shapes(await r.json());$('mmsg').hidden=true;if(!V.z)V.z=zmin();size()}
+ catch{$('mmsg').innerHTML='The map did not load. Check your connection.<br><button id="mre">Try again</button>'}
+ loading=false}
+const spr={};
+function sprite(k,f){const id=k.k+f;if(spr[id])return spr[id];const c=document.createElement('canvas');c.width=c.height=84;const g=c.getContext('2d');g.scale(3,3);g.beginPath();g.arc(14,14,13,0,7);g.fillStyle='#07323b';g.fill();g.beginPath();g.arc(14,14,11.500,0,7);g.fillStyle=f?'#7d9698':k.c;g.fill();g.beginPath();g.arc(14,14,9,0,7);g.fillStyle='#fff';g.fill();g.textAlign='center';g.textBaseline='middle';g.fillStyle='#07323b';g.font=f?'800 15px system-ui':'13px system-ui';g.fillText(f?'✓':k.i,14,15);return spr[id]=c}
+function clusters(){
+ const zs=Math.pow(1.4,Math.round(Math.log(V.z)/Math.log(1.4))),key=[zs,[...on],hide,...[...on].map(k=>(S['f-'+k]||'').length)].join();
+ if(cl&&cl.key===key)return cl.l;
+ const l=[],m=new Map(),cell=54/zs;
+ for(const kn of on){const k=G.by[kn];if(!k)continue;const f=found(kn);for(const p of k.p){const d=f.has(p[0]);if(hide&&d)continue;
+  if(zs>22){l.push({x:p[1],y:p[2],n:1,p,d});continue}
+  const c=(p[1]/cell|0)+','+(p[2]/cell|0),e=m.get(c);if(e){e.n++;e.sx+=p[1];e.sy+=p[2]}else m.set(c,{n:1,sx:p[1],sy:p[2],p,d})}}
+ for(const e of m.values())l.push({x:e.sx/e.n,y:e.sy/e.n,n:e.n,p:e.p,d:e.d});
+ cl={key,l};return l}
+function draw(){if(!raf)raf=requestAnimationFrame(paintMap)}
+function paintMap(){
+ raf=0;if(!G||$('map').hidden||!WW)return;keepView();
+ const g=cx2,r=cv.width/WW,z=V.z;g.setTransform(r,0,0,r,0,0);g.fillStyle='#1b8f98';g.fillRect(0,0,WW,HH);
+ g.setTransform(r*z,0,0,r*z,r*(WW/2-V.x*z),r*(HH/2-V.y*z));
+ const f=(c,p)=>{g.fillStyle=c;g.fill(p,'evenodd')};
+ f('#45b0b3',G.shallow);f('#f6ecd9',G.land);f('#ead9c3',G.urban);f('#cddfb0',G.park);f('#fbdca6',G.sand);
+ const x0=V.x-WW/2/z,x1=V.x+WW/2/z,y0=V.y-HH/2/z,y1=V.y+HH/2/z;g.lineCap=g.lineJoin='round';
+ const rd=(k,c,w)=>{g.strokeStyle=c;g.lineWidth=w/z;for(const e of G[k])if(e.c>x0&&e.a<x1&&e.d>y0&&e.b<y1)g.stroke(e.p)};
+ const s=Math.min(2.4,Math.max(.6,z/9));
+ if(z>5)rd('minor','#cdb89c',1.2*s);if(z>3)rd('street','#fff',2*s);rd('main','#fff',2.6*s);rd('highway','#e8836f',2.8*s);
+ g.setTransform(r,0,0,r,0,0);
+ g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ for(const q of clusters()){const[x,y]=W2(q.x,q.y);if(x<-30||y<-30||x>WW+30||y>HH+30)continue;
+  if(q.n===1)g.drawImage(sprite(q.p.k,q.d?1:0),x-14,y-14,28,28);
+  else{const R=13+Math.min(9,Math.log2(q.n)*1.4);g.beginPath();g.arc(x,y,R,0,7);g.fillStyle='#07424d';g.fill();g.lineWidth=2;g.strokeStyle='#ffb09c';g.stroke();g.fillStyle='#fff';g.font='700 13px Outfit,system-ui,sans-serif';g.fillText(q.n,x,y+1)}}
+ g.font='700 15px Outfit,system-ui,sans-serif';g.lineWidth=4;g.strokeStyle='#ffffffd9';g.fillStyle='#07323b';if(z<9)for(const[n,a,b]of G.labels){const[x,y]=W2(a,b);g.strokeText(n,x,y-26);g.fillText(n,x,y-26)}
+ if(sel){const[x,y]=W2(sel[1],sel[2]);g.drawImage(sprite(sel.k,found(sel.k.k).has(sel[0])?1:0),x-19,y-19,38,38);g.beginPath();g.arc(x,y,23,0,7);g.lineWidth=4;g.strokeStyle='#c42a4c';g.stroke()}
+}
+function size(){if($('map').hidden)return;const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!b.width)return;WW=b.width;HH=b.height;cv.width=Math.round(WW*d);cv.height=Math.round(HH*d);if(!V.z)V.z=zmin();lim();draw()}
+const mro=new ResizeObserver(size);mro.observe(cv);
+const pop=h=>{$('pop').innerHTML=h;$('pop').hidden=!h;$('pop').scrollTop=0},X1='<button class="x" data-m="close" aria-label="Close">×</button>';
+function pick(p,go){sel=p;mode='pin';const k=p.k,d=found(k.k).has(p[0]);if(go){V={x:p[1],y:p[2],z:Math.max(V.z,24)};lim();V.y+=HH*.16/V.z}
+ pop(`${X1}<h2>${E(p[3])}</h2><small>${E(p[5]||k.n)}</small><p>${E(p[4]||'No hint was given for this one, only its position.')}</p><button data-m="got">${d?'Undo found':'Mark as found'}</button> <span id="lk"></span>`);draw()}
+function got(){const p=sel,k=p.k.k,f=new Set(found(k)),was=f.has(p[0]);was?f.delete(p[0]):f.add(p[0]);put('f-'+k,[...f].join(','));
+ const r=RID[p[5]==='Parachuting'?'':LINK[k]];if(r)put(r[0],clamp((S[r[0]]||0)+(was?-1:1)));
+ done();pick(p);if(r)$('lk').textContent=`${r[1]}: ${S[r[0]]||0} of ${r[2]}`}
+function layers(){mode='layers';sel=null;const gs=[...new Set(G.kinds.map(k=>k.g))];
+ pop(`${X1}<h2>Map layers</h2><p>Some hints mention story events.</p><label class="k"><input type="checkbox" data-hide ${hide?'checked':''}><span><b>Hide what I've found</b></span></label><button class="q" data-m="none">Turn all layers off</button>`+gs.map(g=>`<h3>${E(g)}</h3>`+G.kinds.filter(k=>k.g===g).map(k=>`<label class="k"><input type="checkbox" data-layer="${E(k.k)}" ${on.has(k.k)?'checked':''}><span><b>${E(k.i)} ${E(k.n)}</b><small>${[...found(k.k)].filter(i=>k.ids.has(i)).length} of ${k.p.length} found</small></span></label>`).join('')).join(''));draw()}
+let hits=[];
+function search(){const q=$('mq').value.trim().toLowerCase();if(!G)return;if(q.length<2){if(mode==='find')pop('');return}
+ const w=q.split(/\s+/);hits=[];let n=0;for(const k of G.kinds)for(const p of k.p){const t=(p[3]+' '+p[4]+' '+k.n).toLowerCase();if(w.every(x=>t.includes(x))){n++;if(hits.length<40)hits.push(p)}}
+ mode='find';sel=null;pop(`${X1}<h2>${n} ${n===1?'match':'matches'}</h2>${n>40?'<p>Showing the first 40. Add a word to narrow it.</p>':''}`+hits.map((p,i)=>`<button class="hit" data-hit="${i}"><b>${E(p[3])}</b><small>${E(p.k.n)}${p[4]?'. '+E(p[4].slice(0,90)):''}</small></button>`).join(''));draw()}
+$('mq').addEventListener('input',search);$('ml2').onclick=()=>{if(G)mode==='layers'&&!$('pop').hidden?pop(''):layers()};
+$('zi').onclick=()=>zoom(1.6);$('zo').onclick=()=>zoom(1/1.6);
+$('pop').addEventListener('change',e=>{const D=e.target.dataset;if(D.layer){e.target.checked?on.add(D.layer):on.delete(D.layer);draw()}else if('hide'in D){hide=e.target.checked;draw()}});
+$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(b.id==='mre')loadMap();else if(D.m==='close'){pop('');sel=null;mode='';draw()}else if(D.m==='got')got();else if(D.m==='none'){on.clear();layers()}else if(D.hit){$('mq').blur();on.add(hits[D.hit].k.k);pick(hits[D.hit],true)}});
+const P=new Map();let moved=0,pinch=0;
+const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch{}if(!P.size)moved=0;P.set(e.pointerId,at(e));if(P.size>1)moved=99;$('mq').blur()});
+cv.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o||!G)return;const n=at(e);
+ if(P.size===1){moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved>6){V.x-=(n[0]-o[0])/V.z;V.y-=(n[1]-o[1])/V.z;lim();draw()}}
+ else if(P.size===2){const t=[...P].find(([i])=>i!==e.pointerId)[1],a=Math.hypot(o[0]-t[0],o[1]-t[1]),b=Math.hypot(n[0]-t[0],n[1]-t[1]),mx=(o[0]+t[0])/2,my=(o[1]+t[1])/2;V.x-=(n[0]-o[0])/2/V.z;V.y-=(n[1]-o[1])/2/V.z;if(a>5)zoom(b/a,mx,my)}
+ P.set(e.pointerId,n)});
+const up=e=>{const o=P.get(e.pointerId);P.delete(e.pointerId);if(!o||!G||e.type!=='pointerup'||moved>6||P.size)return;
+ let b=null,bd=26;for(const q of clusters()){const[x,y]=W2(q.x,q.y),d=Math.hypot(x-o[0],y-o[1]);if(d<bd){bd=d;b=q}}
+ if(!b){if(mode==='pin'){pop('');sel=null;mode='';draw()}}else if(b.n>1){V.x=b.x;V.y=b.y;zoom(2.2)}else pick(b.p)};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();if(G)zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.006),...at(e))},{passive:false});
+cv.addEventListener('keydown',e=>{const s=80/V.z,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!G)return;if(m){V.x+=m[0];V.y+=m[1];lim();draw()}else if(e.key==='+'||e.key==='=')zoom(1.4);else if(e.key==='-')zoom(1/1.4);else return;e.preventDefault()});
+function showOn(id){on=new Set(SHOW[id]);sel=null;mode='';pop('');$('mq').value='';if(WW)V={x:445,y:490,z:zmin()};else V={x:445,y:490,z:0};location.hash='map';draw()}
+// ---- end map ----
+
+const TAB=['home','map','missions','hundred','cheats','trophies'];
+function go(){const h=location.hash.slice(1),t=TAB.includes(h)?h:'home';for(const i of TAB)$(i).hidden=i!==t;document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(t==='map'){size();loadMap()}}
 addEventListener('hashchange',go);
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')S=o}catch{}
 missions();cheats();paint();go();
 (async()=>{try{
  const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]),id=u&&await u.id();if(!d||!id)throw 0;
  col='data/users/'+id;db=d;
- db.collection(col).onSnapshot(s=>{const c=cur(),p=cnt('c');for(const x of s.docs){const v=x.data().v;if(!OK.test(x.id))continue;if(v)S[x.id]=clamp(v);else delete S[x.id]}done();if(cur()!==c)missions();if(cnt('c')!==p)cheats();say('Progress saves to your account')},()=>say('Saved progress did not load. Changes are kept on this device.'));
+ db.collection(col).onSnapshot(s=>{const c=cur(),p=cnt('c');for(const x of s.docs){const v=x.data().v;if(!OK.test(x.id))continue;if(v)S[x.id]=val(x.id,v);else delete S[x.id]}done();draw();if(cur()!==c)missions();if(cnt('c')!==p)cheats();say('Progress saves to your account')},()=>say('Saved progress did not load. Changes are kept on this device.'));
 }catch{say('Progress is saved on this device only. Use a backup code to move it.')}})();
 }
 </script>
