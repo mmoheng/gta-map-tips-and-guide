@@ -14,6 +14,6 @@ Open the site in Safari, then Share > Add to Home Screen. Progress is stored on 
 
 ## Updating
 
-Edit `index.html`, then raise the cache name in `sw.js` (`leonida-v1`).
+Edit `index.html`, then raise the cache name in `sw.js` (`leonida-v2`).
 
 Not affiliated with Rockstar Games or Take-Two Interactive.
