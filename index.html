@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Leonida completion guide</title>
+<meta name="claude:search" content="Unofficial GTA 6 (Grand Theft Auto VI) companion app. A home screen shows your current chapter, next mission and what to do before it locks. Tabs hold story missions, a 100% tracker with counters, searchable PS5 and Xbox cheat codes with pins, and all 55 trophies. Coral sunset and teal bay artwork, bottom tab bar. Also known as a completion tracker, checklist or walkthrough app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#07424d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Leonida">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06262d);--ink:light-dark(#07323b,#e9f7f5);--soft:light-dark(#d8f1ee,#0c3a43);--line:light-dark(#a9d5d1,#22606a);--hot:light-dark(#c42a4c,#ff8a8f);--mute:light-dark(#3f646b,#a5c9ca);--gut:max(16px,calc(50vw - 440px),env(safe-area-inset-left,0px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:800}h2{font-size:22px;line-height:1.15;margin:28px 0 6px;font-weight:800}p{margin:0 0 12px;max-width:66ch}a{color:var(--hot)}
+small{display:block;font-size:14px;color:var(--mute)}
+button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#07424d;color:#fff;font:600 16px Outfit,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button.q{background:var(--soft);color:var(--ink)}
+input:not([type=checkbox]),textarea{height:44px;width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:0 10px}textarea{height:90px;padding:10px}
+label.k{display:flex;gap:12px;padding:11px 0;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(--hot)}label.k:has(:checked) b{text-decoration:line-through;opacity:.65}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.v{padding:calc(20px + env(safe-area-inset-top,0px)) var(--gut) 20px}details{border-bottom:1px solid var(--line)}summary{padding:14px 0;font-weight:600;font-size:18px;cursor:pointer;min-height:44px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{padding-top:0}.hero{position:relative;margin:0 calc(var(--gut)*-1);background:#ff8f7d;color:#3a0a1c;overflow:hidden}.hero svg{display:block;width:100%;height:clamp(290px,46vw,380px)}
+.hero div{position:absolute;inset:calc(20px + env(safe-area-inset-top,0px)) var(--gut) auto}.hero strong{display:block;font-size:52px;line-height:1.05;font-weight:800;margin-top:4px}
+.next{background:#07424d;color:#fff;margin:0 calc(var(--gut)*-1);padding:18px var(--gut);display:flex;gap:14px;align-items:center;justify-content:space-between}.next b{display:block;font-size:22px;line-height:1.2}.next span{font-size:15px}.next button{background:#ffb09c;color:#3a0a1c;flex:none}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}.nums button{background:var(--soft);color:var(--ink);padding:10px 6px;font-weight:400;font-size:14px}.nums b{display:block;font-size:22px}
+</style>
+<main>
+<section class="v" id="home">
+<div class="hero"><div><h1 style="font-size:20px">Leonida completion guide</h1><strong id="pct">0%</strong><span id="where"></span></div><svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Sunset over a bay with a city skyline and palm trees">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8f7d"/><stop offset="1" stop-color="#ffd0a0"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b98a0"/><stop offset="1" stop-color="#07424d"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h800v360H0z"/><circle cx="410" cy="170" r="92" fill="#fff0c9"/>
+<path fill="#f57278" d="M0 226v-40h40v-34h34v50h30v-78h36v60h28v-32h44v52h36v-90h30v70h40v42h180v-60h32v-46h40v66h30v-96h38v80h34v-40h42v60h46v-30h40v66z"/>
+<path fill="#c9435f" d="M0 236v-24h70v-28h38v28h70v-44h30v44h90v24h230v-34h36v34h60v-52h32v36h70v-22h74v38z"/>
+<path fill="url(#w)" d="M0 234h800v126H0z"/><path stroke="#ffe3bd" stroke-width="5" stroke-linecap="round" d="M340 246h140M362 262h98M330 280h150M376 300h74"/>
+<path fill="#fff" d="M560 282h96l-16 20h-66z"/><path fill="#ff5d73" d="M578 268h40l12 14h-62z"/>
+<g fill="none" stroke="#062a32" stroke-linecap="round"><path stroke-width="15" d="M96 366q22-120 4-236M716 366q-26-110-8-206"/><path stroke-width="13" d="M100 130q-46-44-92-4M100 130q-60-6-84 48M100 130q-8-60-62-74M100 130q30-56 82-38M100 130q58-14 84 34M100 130q36 22 34 72M708 160q-44-42-88-4M708 160q-56-4-76 44M708 160q-10-54-58-64M708 160q30-50 78-32M708 160q52-10 78 36"/></g>
+<path fill="#062a32" d="M0 360v-22q100-26 220 22zM800 360v-28q-90-16-190 28z"/></svg></div>
+<div class="next" id="next"></div>
+<div id="start" hidden><h2>Where are you in the story?</h2><p>Earlier chapters get ticked off for you.</p><div class="pick" id="pick"></div></div>
+<div id="todo"></div>
+<div class="nums" id="nums"></div>
+<div id="near"></div>
+<h2>Collectible maps</h2><p>Free community maps, need internet: <a href="https://vice-city.app/map">vice-city.app</a> and <a href="https://gta6map.city/">gta6map.city</a>.</p>
+<details><summary>Backup, reset and sources</summary>
+<p id="save" role="status">Loading saved progress…</p>
+<p><label for="bk">Backup code. Copy it to another device, or paste one here and restore.</label></p><textarea id="bk" spellcheck="false"></textarea>
+<div class="pick" style="margin:8px 0 14px"><button id="mk">Make and copy code</button><button id="rs" class="q">Restore from code</button><button id="wipe" class="q">Reset all progress</button></div><p id="msg" role="status"></p>
+<p>Compiled December 27, 2026 from published guides, not tested in the game: <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">games.gg</a> and <a href="https://metaforge.app/gta-6/gta-6-100-percent-completion-checklist">MetaForge</a> (100%), <a href="https://timesaver.gg/blog/gta-6-missions">Timesaver missions</a> and <a href="https://timesaver.gg/blog/gta-6-trophy-list">trophies</a>, <a href="https://conquestcapped.com/guides/gta-6/missables/">ConquestCapped</a> (missables), <a href="https://beebom.com/gta-6-cheat-codes/">Beebom</a> and <a href="https://www.xboxygen.com/en/news-en/377153-gta-6-cheat-codes">Xboxygen</a> (cheats).</p><p>Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p></details>
+</section>
+<section class="v" id="missions" hidden><h1>Missions</h1><p>Names in later chapters stay hidden until you reach them.</p><div id="ml"></div></section>
+<style>.req{padding:12px 0;border-bottom:1px solid var(--line)}.req>div{display:flex;gap:8px;align-items:center;margin-top:8px}.req input{flex:1}.req button{flex:none;min-width:48px}.req .b{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.req .b i{display:block;height:100%;width:0;background:var(--hot)}.req.d>b{text-decoration:line-through;opacity:.65}</style>
+<section class="v" id="hundred" hidden><h1>100% tracker</h1><p>Partial credit is estimated, so the game's own percentage may differ.</p><button class="q" id="left" aria-pressed="false">Show only what's left</button><div id="rl"></div></section>
+<style>.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line)}.ch code{display:block;font:700 26px/1.35 system-ui,sans-serif;letter-spacing:5px;color:var(--hot);overflow-wrap:anywhere}</style>
+<section class="v" id="cheats" hidden><h1>Cheat codes</h1><p>Finish the story and unlock the cheat first. Bring up your phone, hold L1 + R1 (PS5) or LB + RB (Xbox), then enter the code. <b>Save first:</b> trophies and saving are reported off for that session.</p><label for="cq">Find a cheat</label><input id="cq" type="search" placeholder="tank, ammo, money"><div id="cl"></div></section>
+<section class="v" id="trophies" hidden><h1>Trophies</h1><div id="tl"></div></section>
+</main>
+<style>#tabs{position:fixed;inset:auto 0 0;z-index:3;background:#07424d;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px max(4px,calc(50vw - 300px)) calc(4px + env(safe-area-inset-bottom,0px))}#tabs a{color:#cfe9e6;text-decoration:none;text-align:center;font-size:13px;font-weight:600;padding:6px 0;border-radius:10px;min-height:52px}#tabs a[aria-current]{background:#0f6370;color:#fff}#tabs svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<nav id="tabs" aria-label="App sections">
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#missions"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>Missions</a>
+<a href="#hundred"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>100%</a>
+<a href="#cheats"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Cheats</a>
+<a href="#trophies"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 01-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v5M8 20h8"/></svg>Trophies</a></nav>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const X=[["Before finishing Swamped (Chapter 1)",[
+["x1","Sell narcotics to Donnie","He pays better than Brian, and closes after this mission."],["x2","Ring the Bell!","Answer Cal's text at the start of Swamped and drive him home."]]],
+["Before Coming Home (Chapter 1)",[["x3","Homecoming errands and repairs","Finish the jobs at Jason's house."],["x4","Tomas necklace","$475 at The Siren's Chest in Key Lento, available after Feng Shui."]]],
+["Before Tourist Trap (Chapter 1)",[["x5","Meditate with Lucia","Follow her to the balcony after Down to Earth."],["x6","Get Shirley's Rum","Buy Salty Squid rum at Three Sheets Liquor."],["x7","Steal the Scooter","Shirley's second job, about a day after the rum."],["x8","Move $5,000 to Family Savings","Other cash is wiped. Empty the house mailbox before Recalibration."],["x9","Collect four lost drug packages","Around Cottonmouth Lake and the swamp southwest of Hamlet."],["x10","Donnie's .38 revolver","In his car trunk after the fight in Don Gone."],["x11","Skip car upgrades","Personal vehicles are lost at this point."]]],
+["Chapter 2, before Checking Out",[["x12","Starlet Motel cards","Three: reception bathroom, cafeteria fridge, laundry room."],["x13","Starlet Motel books","Lobby window table and the cafeteria table by the door."],["x14","Moreland 850 shotgun","In the police car trunk during Capri Cops."]]],
+["Chapter 3, before The Cartel Heist",[["x15","Race Against Yago","Timed. Accept it when it appears after Bumper to Bumper."],["x16","Pick Up Shayna","Expires as the story moves on; exact cutoff not confirmed."],["x17","Monty's 1922 Pistol","In the photo room during The Missing Link."],["x18","Gil's Kalinga .50","Open the practice safe first try in Safe Word. Save beforehand."],["x19","Pete's KZ-59","On the hangar table in The Last Mile, before the package."]]],
+["Chapter 4, before Sunset",[["x20","Shayna's Lucia-only job","Switch to Lucia after Child's Play. Timed."],["x21","DWNPLY's K17 Pistol","Choose Stay in the Club in Headliners."],["x22","Remaining timed side jobs","Lost at Sunset, along with the safehouse. Make a manual save."]]]];
+const M=[["Chapter 1: Just Like Paradise","Prologue|Gone Fishing|Gear Up|Just a Scratch|Lab Fees|Unwanted Attention|Pipework|Hey Arnold!|Island Dreams|Feng Shui|Coming Home|Buck Me|Clean Up After Donnie|Down to Earth|Clear Skies|Day Release|Swamped|Don Gone|Recalibration|Tourist Trap|Home Sweet Home|Discharge Time"],
+["Chapter 2: Paradise Lost","What's in the Bag?|Ambulance Chaser|Just Moved In|Girls' Trip|Moses|Daily Driver|Slam Dunk|Breakfast Run|Coffee Break|Afternoon Delight|Checking Out"],
+["Chapter 3","Welcome to Vice City|Dealer's Choice|Meet the Heders|Dubious Provenance|Mami Knows Best|South Leonida Real Estate|Tyrone|Here, Kitty Kitty|Car Service|Top Billing|Boobie Time|First Impressions|Caught Slipping|Crosstown Traffic|Credit Check|Steal the Zorrusso for Randy|Sinfrontera National Bank|Security Expert|Ride or Die|Company Property|The Missing Link|Safe Word|Cooties|Bricked Up|Hidden Charges|The Cartel Heist"],
+["Chapter 4: Vice City, Baby","Ocean Beach|Another Life|Company Cars|Lawyer Up|Party Hard|Heavy Lifting|Photo/Shoot|Making Gainz|Watch It|Cash Injections|Amateur Hour|Dirty Work|Too Much Baggage|Adventures in Babysitting|Fresh Evidence|Power Play|Child's Play|Headliners|Close Surveillance|Delivery Method|Team Building|Fully Catered|VCIA Takedown|Sunset|Starting From Zero"],
+["Chapter 5: Top of the World, Ma","Bird in the Hand|Taking Liberties|VC Baby|Doggie Bag|Operation Savage Glory|Protective Custody|The End of the Road"]];
+const N={"Swamped":"Closes Donnie's drop-off","Tourist Trap":"Point of no return","Checking Out":"Point of no return","Coffee Break":"Opens pawn shops and Bret's hunts","Credit Check":"Opens bank and Payday Loan jobs","The Cartel Heist":"Point of no return","Sunset":"Point of no return","Protective Custody":"Save in a spare slot first","Island Dreams":"Opens Kenton's diving jobs"};
+// id, name, target, share, note
+const R=[["Story and tasks",[["r2","Optional Tasks",100,6,"Hundreds available"],["r3","Gang Operations",39,3,"All 39. Yellow masked icons"],["r4","Bank Jobs",22,2,"All 22: 14 small, 8 large"],["r5","Payday Loan Jobs",7,2,"All 7"],["r6","Smash 'N' Grabs",34,2,"Of 35. Loot the back-room safe too"],["r7","Stick Ups",50,2,"Of 91"],["r8","Narcotics fenced ($)",100000,2,"Gang Operations and cocaine flamingos"],["r9","Jewelry fenced ($)",100000,2,"From Smash 'N' Grabs"],["r10","Marked Bills fenced ($)",250000,2,"From banks and Payday Loans"],["r11","Bank vaults",8,2,"All 8, from late Chapter 4"],["r12","Vehicles fenced ($)",200000,2,"Sell to Moses or Randy"]]],
+["Exploration and activities",[["r13","Kenton Sets",5,1,"Of 7"],["r14","Collectible Card Sets",15,1,"Of 18"],["r15","WAiNK locations",100,1,"Hold Up for the phone, then R1 or RB to scan"],["r16","Underwater Discoveries",33,1,"All 33"],["r17","Magazines, books and comics",30,1,"Of 34, including book swaps"],["r18","Meditations",15,1,"Of 18. Each spot counts for Jason and for Lucia"],["r19","Cocaine Flamingos",100,1,"Of 125. Look for black-and-white beaks"],["r20","Unique Playlists",2,1,"Both. Scan the posters"],["r21","Discovered Styles",70,1,"Of 79"],["r22","Unique Races won",30,1,"Of 40"],["r23","Race Challenge golds",10,1,"Of 13"],["r24","Shooting Range golds",42,1,"All 42"],["r25","Video Games played",4,1,"Three on the home TV, one at arcades. Starting counts"],["r26","Pool opponents beaten",5,1,"Of 7"],["r27","Mini Golf courses",2,1,"Of 3"],["r28","Basketball hoops",90,1,"Of 100, each counts once"],["r29","Drone Time Trials",42,1,"All 42: 14 spots, three races each"],["r30","Stunts",300,1,"Of 397"],["r31","Challenges",70,1,"Of 80"],["r32","Bret's Target Decks",15,1,"All 15. Jason only"]]],
+["Discovery",[["r33","Base model vehicles",200,1,"Of 277 scanned"],["r34","Standard weapons",50,1,"Of 66. Holding one once counts"],["r35","Animals studied",100,1,"Of 255. Zoom with binoculars, hold R1 or RB"]]]];
+const C=[["Player",`$250,000|URDLULDR|Finish the story
+Unlimited Focus|DUUDUDUDUR|Finish the story
+Body Armor|DULUUUUUDD|Complete 100 workouts
+Parachute|RULURULUR|50 skydives or BASE jumps from 300 ft+. One source adds a final Up
+No Fall Damage|DUUUUUUUD|Survive a 40 ft fall 20 times
+Raise Heat Level|LDRDUDU|Lose a 3-star wanted level 25 times
+Raise Wanted Level|LDRDURU|Lose a 3-star wanted level 50 times
+Get Drunk|ULRUULRULR|Spend $2,500 on alcohol`],
+["Weapons and combat",`Max Ammo|DURDLLUUDL|Shooting Range bronze or better: 20 or 25, sources differ
+Infinite Ammo|DURDLLUDDD|25 silver or better at Shooting Ranges
+No Reload|DURDLLUDDU|25 golds at Shooting Ranges
+All Explosive Weapons|RULURULUL|Throw 100 grenades
+Hauners H-AT|RULURULUU|Blow up 100 vehicles
+Incendiary Ammo|DURDLDURDD|Burn 100 enemies
+Explosive Shotgun|DURDLDURDL|Hit 100 enemies with explosives
+Exploding Bottles|DULLRDDUL|Throw 100 Molotovs
+Exploding Balls|DULLRDDUR|Hit 20 enemies with explosives
+Attack Force|DULLRDDUD|Finish the story
+Vehicle Force|DULLRDLUD|Kill 25 enemies with a vehicle`],
+["World",`Cycle Weather|DRUDRUR|Finish the story
+Move Time Forward|DRUDRUU|Find 10 collectible watches
+Pause Time of Day|DRUDRUL|Find 20 collectible watches`],
+["Vehicles",`Repair Vehicle|RDDRDRRD|Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway
+Unlimited Nitrous|RDDRDRRL|Complete 50 stunt jumps
+Hauners Rhino Tank|LURDLRLU|All Survival challenges
+P-996 Lazer jet|LURDLUUD|All challenges
+Sea Sparrow helicopter|LURDLUUR|5 Exploration challenges
+Lapwing Mallard|LURDLUUU|5 Vehicle challenges
+Truffade Thrax|LURDLRUU|All Shopping challenges
+Progen Emerus|LURDLRUR|All Vehicle challenges
+Bravado Banshee|LURDLRUL|All Combat challenges. One source starts it with Down
+'65 Vapid Dominator|LURDLRLR|All Fitness challenges
+Maibatsu Boomazoom|LURDLLUL|5 Shopping challenges
+Vapid Stanier G2 Taxi|LURDLRRL|5 Sports challenges
+Interstate Ambulance|LURDLRRR|Discover it in the Progress menu
+MTL Pumper|LURDLRRU|Discover it in the Progress menu (one source only)
+HVY Bulldozer|LURDLRRD|Discover it in the Progress menu
+Brimstone Golfer|LURDLRUD|All Sports challenges
+Nagasaki Carbon RS|LURDLLUU|All Exploration challenges
+Western Zombie Bobber|LURDLLUD|All Criminal challenges
+Maibatsu Sanchez|LURDLLRU|5 Criminal challenges
+Tuff BMX|LURDLLUR|5 Fitness challenges
+Speeder 700 GT|LURDLDUU|5 Combat challenges
+Airboat 09|LURDLDUR|5 Survival challenges
+Inflatable Flamingo|LURDLDUD|Destroy 50 cocaine flamingos`],
+["Screen filters",`Golden Hour|DDURRULLUU|Hold hands for 4 hours
+Powdered Sugar|DDURRULLUR|Scan all space debris with WAiNK
+Pinhole Camera|DDURRULLUD|Clear 25 gang operations with your partner
+Neon Jungle|DDURRULLUL|Discover all 16 Girlypop vehicles. One source is a press shorter
+Yesteryear|DDURRULLRU|Discover the Ridgeway
+Cataclysm|DDURRULLRR|Discover Martha's Vamos
+Videotape|DDURRULLRD|50 activities with your partner. One source ends it with Left
+Dark Mirror|DDURRULLRL|Make $500,000 selling vehicles
+Migraine|DDURRULLDU|Survive 6 minutes at six stars
+Dollhouse|DDURRULLDR|Spend 8 hours with your partner
+Bubblegum|DDURRULLDD|Find all 24 Vice City Flamingos cards
+Fast Forward|DDURRULLDL|Complete 50 meditations
+Fisheye|DDURRULLLU|Catch 100 fish
+Faded Glory|DDURRULLLR|Rob 50 stores with your partner
+Pixel Art|DDURRULLLD|Make $250,000 selling collectibles
+Hellscape|DDURRULLLL|Steal 100 police vehicles`]];
+const T=`1|Vice Got a Price!|Platinum|Earn every other trophy
+2|A Long Road|Gold|Reach 100% completion
+4|Cunning Stunts|Silver|Complete 250 stunts
+5|The Shootist|Silver|Gold in all 42 Shooting Range challenges
+6|Maximum Withdrawal|Silver|Rob 5 bank vaults and escape
+7|Strangers & Freaks|Silver|Finish 8 stranger questlines
+8|Don't Touch My Deck|Silver|Complete 3 card sets
+9|You WAiNKer!|Silver|Scan 100 WAiNK locations
+10|Master of None|Bronze|Try all 9 activity types
+11|Earn Cash, Not Kudos|Bronze|Win 20 different races
+12|Hot Together|Bronze|Lose a 4-star wanted level with your partner
+13|Retail Therapy|Bronze|Rob 3 shops in a row with your partner while wanted
+14|Whip It Good|Bronze|Discover 100 vehicles
+15|The Goodtime State|Bronze|Uncover the whole map
+16|Pest Control|Bronze|Rob an Illegal Operation from each of the 9 gangs
+17|Dime on the Dollar|Bronze|Launder $250,000 in Marked Bills
+18|Top Fun|Bronze|Win a drone race at all 14 locations
+19|Treat Yo Self|Bronze|Spend $100,000 in shops
+20|Little Boxes|Bronze|Buy all 8 garages
+21|On the Spot|Bronze|Register 10 vehicles to Scooter Bros
+22|Baited My Tackle|Bronze|Beat Cal in a fishing challenge
+23|Stick Fiddler|Bronze|Complete an arcade game
+24|Positive Mental Attitude|Bronze|Meditate at every spot
+25|Gunslinger|Bronze|Take down 5 enemies in one Combat Focus
+26|Sneakthief|Bronze|Rob a jewelry store undetected
+27|A Classic Blitz Play|Bronze|Rob an Armored Truck and escape
+28|One Last Thing|Bronze|Complete 50 of the 80 challenges
+40|Road to Rehabilitation|Bronze|Finish Andy's quests (Lucia only)
+41|This Was No Boat Accident|Bronze|Finish Kenton's quests
+42|The Lone Rider|Bronze|Finish Billy's quests
+43|Supply & Demand|Bronze|Finish Randy's quests
+44|Spin On This!|Bronze|Finish Tyrone's quests (Jason only)
+45|Fair Game|Bronze|Hunt a unique animal for Bret (Jason only)
+46|Catch Me If You Can|Bronze|Steal a docked passenger jet at VCIA
+47|Challenging Tank|Bronze|Steal a Rhino tank and shoot enemies
+48|Let's Go Bowling|Bronze|Take all 3 key valuables at Kingpin Bowling
+49|Personal Best|Bronze|Max Strength for Jason and Lucia
+50|Actions Speak Louder|Bronze|500 actions that change your Criminal Profile
+51|In The Beginning…|Bronze|Drink an Apple Martini at the Ocean View Rooftop Bar
+52|Capital Offense|Bronze|Drive the blue Banshee out of the showroom window
+53|Bad Luck, I Guess|Bronze|Rob the prologue's Payday Loans store again
+54|The Truth Is Out There|Bronze|Help the woman the UFO drops
+55|Ten Pin|Bronze|Kick 10 pedestrians from a bike in 60 seconds`,
+TS=`29|Just Like Paradise|Bronze|Complete Gone Fishing
+30|Paradise Lost|Bronze|Complete Chapter 1
+31|Chapter 3 title trophy|Bronze|Complete Chapter 2
+32|Vice City, Baby!|Bronze|Complete Chapter 3
+33|Top Of The World, Ma|Bronze|Complete Chapter 4
+34|Trust|Bronze|Complete Breakfast Run
+35|Break the Bank|Bronze|Complete The Cartel Heist
+36|Family Matters|Bronze|Complete Child's Play
+37|DWNFALL|Bronze|Complete Headliners
+38|Hi-Jacked|Bronze|Complete VCIA Takedown
+39|Snow Storm|Bronze|Complete Operation Savage Glory
+3|You Gotta Know When to Get Off|Gold|Complete the final mission`;
+
+const XC=[0,0,0,1,2,3],TIP=["Tourist Trap is the biggest lockout in the game. Pocket cash and checking are wiped, so put $5,000 in Family Savings.","After Moses, he buys stolen cars. Coffee Break opens pawn shop robberies and Bret's hunts (Jason only). Checking Out appears at $15,000 in BuckMe checking.","Credit Check opens bank and Payday Loan jobs plus the Dye Pack Jammer. Yasmani's Jewelry Jobs opens jewelry stores. Sell loot as you go.","The optional mission That's Where The Money Is… opens the eight bank vaults. Finish timed side jobs before Sunset.","Save in a spare slot before accepting the Meet Abe prompt, which begins the finale."];
+let k=0;const CH=M.map(([h,s])=>({h,a:s.split('|').map(m=>['m'+(++k),m])}));
+const reqs=R.flatMap(g=>g[1]),KEY='leonida-progress',RID=Object.fromEntries(reqs.map(r=>[r[0],r]));
+const OK=/^(m\d+|x\d+|t\d+|r\d+|c[UDLR]+)$/;
+let S={},db=null,col='',chain=Promise.resolve(),shown=new Set(),only=false,arm=0;
+const cnt=p=>Object.keys(S).filter(i=>i[0]===p&&S[i]).length;
+const cur=()=>{const i=CH.findIndex(c=>c.a.some(([d])=>!S[d]));return i<0?5:i};
+const box=(id,n,s)=>`<label class="k"><input type="checkbox" id="${id}"><span><b>${E(n)}</b>${s?`<small>${E(s)}</small>`:''}</span></label>`;
+const ticks=root=>root.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=!!S[e.id]);
+const shut=c=>c.h.split(':')[0];
+function missions(){
+ const n=cur();$('ml').innerHTML=CH.map((c,i)=>{const done=c.a.filter(([d])=>S[d]).length,hid=i>n&&!shown.has(i)&&!done;
+ return `<details data-i="${i}"${i===n?' open':''}><summary>${hid?shut(c):c.h} (${done} of ${c.a.length})</summary>${hid?`<p><button class="q" data-show="${i}">Show mission names</button></p>`:`<button class="q" data-ch="${i}">Mark whole chapter done</button>`+c.a.map(([d,m])=>box(d,m,N[m])).join('')+X.filter((_,j)=>XC[j]===i).map(([h,a])=>`<h2>${h.replace(/ \(Chapter 1\)/,'')}</h2>`+a.map(q=>box(...q)).join('')).join('')}</details>`}).join('');ticks($('ml'))}
+$('rl').innerHTML=R.map(([h,a])=>`<div class="grp"><h2>${h}</h2>`+a.map(([id,nm,t,w,s])=>`<div class="req" id="q${id}"><b>${E(nm)}</b><small>${E(s)}. Need ${t.toLocaleString('en-US')}, worth ${w}%</small><div class="b"><i></i></div><div><button class="q" data-r="${id}" data-d="-1" aria-label="${E(nm)}: remove ${t>=1e5?1000:1}">−</button><input type="number" inputmode="numeric" min="0" max="999999" id="${id}" aria-label="${E(nm)} count" placeholder="0"><button class="q" data-r="${id}" data-d="1" aria-label="${E(nm)}: add ${t>=1e5?1000:1}">${t>=1e5?'+1k':'+'}</button><button data-r="${id}" data-d="max" aria-label="Set ${E(nm)} to done">Max</button></div></div>`).join('')+'</div>').join('');
+const tr=s=>s.split('\n').map(l=>{const[i,a,b,c]=l.split('|');return box('t'+i,a,b+'. '+c)}).join('');
+$('tl').innerHTML=tr(T)+`<details><summary>Story trophies (12, names hint at the plot)</summary>${tr(TS)}</details>`;
+$('pick').innerHTML=CH.map((c,i)=>`<button data-at="${i}">${shut(c)}</button>`).join('')+'<button data-at="5">Finished it</button>';
+const A={U:'↑',D:'↓',L:'←',R:'→'},W={U:'Up',D:'Down',L:'Left',R:'Right'};
+function cheats(){const f=$('cq').value.trim().toLowerCase(),all=C.flatMap(([h,s])=>s.split('\n').map(x=>[h,...x.split('|')])).filter(x=>(x[0]+x[1]+x[3]).toLowerCase().includes(f));
+ const row=([,a,c,u])=>`<div class="ch"><div><b>${E(a)}</b><code role="img" aria-label="${[...c].map(z=>W[z]).join(', ')}">${[...c].map(z=>A[z]).join('')}</code><small>${E(u)}</small></div><button class="q" data-pin="c${c}" aria-label="${S['c'+c]?'Unpin':'Pin'} ${E(a)}">${S['c'+c]?'Unpin':'Pin'}</button></div>`;
+ const pin=all.filter(x=>S['c'+x[2]]);
+ $('cl').innerHTML=(pin.length?'<h2>Pinned</h2>'+pin.map(row).join(''):'')+C.map(([h])=>{const l=all.filter(x=>x[0]===h&&!S['c'+x[2]]);return l.length?`<h2>${h}</h2>`+l.map(row).join(''):''}).join('')||'<p>No cheat matches that. Try a shorter word.</p>'}
+function paint(){
+ const m=cnt('m'),n=cur();let p=m/91*50,d=m===91?1:0;
+ for(const[id,,t,w]of reqs){const f=Math.min((S[id]||0)/t,1),q=$('q'+id);p+=w*f;if(f===1)d++;q.classList.toggle('d',f===1);q.hidden=only&&f===1;q.querySelector('i').style.width=f*100+'%';const e=$(id);if(document.activeElement!==e)e.value=S[id]||''}
+ document.querySelectorAll('.grp').forEach(g=>g.hidden=[...g.querySelectorAll('.req')].every(q=>q.hidden));
+ $('pct').textContent=Math.floor(p*10+1e-6)/10+'%';$('where').textContent=n<5?CH[n].h:'Story finished';
+ $('start').hidden=m>0;
+ const nx=n<5&&CH[n].a.find(([i])=>!S[i]);
+ $('next').innerHTML=nx?`<div><span>Next mission</span><b>${E(nx[1])}</b><span>${E(N[nx[1]]||'')}</span></div><button data-done="${nx[0]}">Done</button>`:'<div><span>Next</span><b>Clean up the 100% list</b><span>Under-bridge flights are the quickest stunts: 202 of the 300 you need.</span></div>';
+ const td=X.map(([h,a],j)=>[h,a.filter(q=>!S[q[0]]),XC[j]]).filter(g=>g[2]===n&&g[1].length);
+ $('todo').innerHTML=(n<5?`<h2>This chapter</h2><p>${TIP[n]}</p>`:'')+td.map(([h,a])=>`<h2>${h.replace(/^Chapter \d, b/,'B').replace(/ \(Chapter 1\)/,'')}</h2>`+a.map(([i,t,s])=>box('h-'+i,t,s)).join('')).join('');
+ $('nums').innerHTML=[['missions',`${m}/91`,'missions'],['hundred',`${d}/35`,'requirements'],['trophies',`${cnt('t')}/55`,'trophies']].map(([h,b,l])=>`<button data-go="${h}"><b>${b}</b>${l}</button>`).join('');
+ const nr=reqs.map(r=>[r,(S[r[0]]||0)/r[2]]).filter(x=>x[1]>0&&x[1]<1).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('near').innerHTML=nr.length?'<h2>Closest to done</h2>'+nr.map(([r])=>`<p><b>${E(r[1])}</b><small>${S[r[0]].toLocaleString('en-US')} of ${r[2].toLocaleString('en-US')}</small></p>`).join(''):'';
+ ticks($('trophies'));ticks($('ml'));
+}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},say=t=>$('save').textContent=t;
+function put(id,v){if(v)S[id]=v;else delete S[id];if(db)chain=chain.then(()=>db.doc(col+'/'+id).set({v:v||0})).then(()=>say('Progress saved to your account')).catch(()=>say('A change did not save to your account. It is kept on this device.'))}
+const done=()=>{local();paint()};
+const clamp=v=>Math.max(0,Math.min(999999,Math.floor(+v||0)));
+document.addEventListener('change',e=>{const i=e.target.id.replace(/^h-/,'');if(!OK.test(i))return;const c=cur();put(i,e.target.type==='checkbox'?(e.target.checked?1:0):clamp(e.target.value));done();if(cur()!==c)missions()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.done){put(D.done,1);done();missions()}
+ else if(D.at){for(const c of CH.slice(0,+D.at))for(const[i]of c.a)put(i,1);if(D.at==='0')put('m1',1);done();missions()}
+ else if(D.ch){for(const[i]of CH[D.ch].a)if(!S[i])put(i,1);done();missions()}
+ else if(D.show){shown.add(+D.show);missions();document.querySelector(`details[data-i="${D.show}"]`).open=true}
+ else if(D.r){const r=RID[D.r],s=r[2]>=1e5?1000:1;put(r[0],D.d==='max'?r[2]:clamp((S[r[0]]||0)+s*D.d));done()}
+ else if(D.pin){put(D.pin,S[D.pin]?0:1);local();cheats()}
+ else if(D.go)location.hash=D.go});
+$('left').onclick=()=>{only=!only;$('left').textContent=only?'Show everything':"Show only what's left";$('left').setAttribute('aria-pressed',only);paint()};
+$('cq').addEventListener('input',cheats);
+$('mk').onclick=async()=>{$('bk').value=btoa(JSON.stringify(S));try{await navigator.clipboard.writeText($('bk').value);$('msg').textContent='Code copied.'}catch{$('bk').select();$('msg').textContent='Code ready. Select it and copy.'}};
+$('rs').onclick=()=>{try{const o=JSON.parse(atob($('bk').value.trim()));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let c=0;for(const i in o)if(OK.test(i)&&clamp(o[i])){put(i,clamp(o[i]));c++}done();missions();cheats();$('msg').textContent=`Restored ${c} items.`}catch{$('msg').textContent='That code is not readable. Copy the whole code and try again.'}};
+$('wipe').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('wipe').textContent='Reset all progress'},5000);$('wipe').textContent='Tap again to erase everything';return}clearTimeout(arm);arm=0;$('wipe').textContent='Reset all progress';for(const i of Object.keys(S))put(i,0);done();missions();cheats();$('msg').textContent='Progress erased.'};
+const TAB=['home','missions','hundred','cheats','trophies'];
+function go(){const h=location.hash.slice(1),t=TAB.includes(h)?h:'home';for(const i of TAB)$(i).hidden=i!==t;document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')S=o}catch{}
+missions();cheats();paint();go();
+(async()=>{try{
+ const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]),id=u&&await u.id();if(!d||!id)throw 0;
+ col='data/users/'+id;db=d;
+ db.collection(col).onSnapshot(s=>{const c=cur(),p=cnt('c');for(const x of s.docs){const v=x.data().v;if(!OK.test(x.id))continue;if(v)S[x.id]=clamp(v);else delete S[x.id]}done();if(cur()!==c)missions();if(cnt('c')!==p)cheats();say('Progress saves to your account')},()=>say('Saved progress did not load. Changes are kept on this device.'));
+}catch{say('Progress is saved on this device only. Use a backup code to move it.')}})();
+}
+</script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body></html>
