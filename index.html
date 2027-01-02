@@ -48,7 +48,7 @@ input[type=checkbox]{width:24px;height:24px;flex:none;margin:0;accent-color:var(
 <p id="save" role="status">Loading saved progress…</p>
 <p><label for="bk">Backup code. Copy it to another device, or paste one here and restore.</label></p><textarea id="bk" spellcheck="false"></textarea>
 <div class="pick" style="margin:8px 0 14px"><button id="mk">Make and copy code</button><button id="rs" class="q">Restore from code</button><button id="wipe" class="q">Reset all progress</button></div><p id="msg" role="status"></p>
-<p>Map pins, coastline and roads: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> by fbritoferreira and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, filtered and restyled here. Snapshot of December 27, 2026.</p><p>Compiled December 27, 2026 from published guides, not tested in the game: <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">games.gg</a> and <a href="https://metaforge.app/gta-6/gta-6-100-percent-completion-checklist">MetaForge</a> (100%), <a href="https://timesaver.gg/blog/gta-6-missions">Timesaver missions</a> and <a href="https://timesaver.gg/blog/gta-6-trophy-list">trophies</a>, <a href="https://conquestcapped.com/guides/gta-6/missables/">ConquestCapped</a> (missables), <a href="https://beebom.com/gta-6-cheat-codes/">Beebom</a> and <a href="https://www.xboxygen.com/en/news-en/377153-gta-6-cheat-codes">Xboxygen</a> (cheats).</p><p>Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p></details>
+<p>Map pins, coastline and roads: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map</a> by fbritoferreira and contributors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Simplified, filtered and restyled here. Snapshot of December 31, 2026.</p><p>Compiled December 27, 2026 from published guides, not tested in the game: <a href="https://games.gg/grand-theft-auto-vi/guides/gta-6-complete-checklist/">games.gg</a> and <a href="https://metaforge.app/gta-6/gta-6-100-percent-completion-checklist">MetaForge</a> (100%), <a href="https://timesaver.gg/blog/gta-6-missions">Timesaver missions</a> and <a href="https://timesaver.gg/blog/gta-6-trophy-list">trophies</a>, <a href="https://conquestcapped.com/guides/gta-6/missables/">ConquestCapped</a> (missables), <a href="https://beebom.com/gta-6-cheat-codes/">Beebom</a> and <a href="https://www.xboxygen.com/en/news-en/377153-gta-6-cheat-codes">Xboxygen</a> (cheats).</p><p>Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p></details>
 </section>
 <section class="v" id="missions" hidden><h1>Missions</h1><p>Names in later chapters stay hidden until you reach them.</p><div id="ml"></div></section>
 <style>.req{padding:12px 0;border-bottom:1px solid var(--line)}.req>div{display:flex;gap:8px;align-items:center;margin-top:8px}.req input{flex:1}.req button{flex:none;min-width:48px}.req .b{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.req .b i{display:block;height:100%;width:0;background:var(--hot)}.req.d>b{text-decoration:line-through;opacity:.65}</style>
@@ -294,8 +294,9 @@ function shapes(d){
  const trace=(p,r,close)=>{let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];i?p.lineTo(x/q,y/q):p.moveTo(x/q,y/q)}if(close)p.closePath()};
  const area=a=>{const p=new Path2D();for(const g of a)for(const r of g)trace(p,r,true);return p};
  const road=a=>{const m=mk();for(const r of a){const c=(r[0]/q/CH|0)+','+(r[1]/q/CH|0);let e=m.get(c);if(!e)m.set(c,e={p:new Path2D(),a:1e9,b:1e9,c:-1e9,d:-1e9});let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];e.a=Math.min(e.a,x/q);e.c=Math.max(e.c,x/q);e.b=Math.min(e.b,y/q);e.d=Math.max(e.d,y/q)}trace(e.p,r)}return[...m.values()]};
- for(const k of['land','shallow','urban','park','sand'])d[k]=area(d[k]||[]);
- for(const k of['highway','main','street','minor'])d[k]=road(d[k]||[]);
+ for(const k of['land','shallow','urban','park','sand','paved'])d[k]=area(d[k]||[]);
+ for(const k of['highway','main','street','minor','rail'])d[k]=road(d[k]||[]);
+ d.building=road((d.building||[]).map(a=>a[0]));
  d.by={};for(const k of d.kinds){d.by[k.k]=k;k.ids=new Set(k.p.map(p=>p[0]));for(const p of k.p)p.k=k}
  return d}
 async function loadMap(){
@@ -314,23 +315,36 @@ function clusters(){
   const c=(p[1]/cell|0)+','+(p[2]/cell|0),e=m.get(c);if(e){e.n++;e.sx+=p[1];e.sy+=p[2]}else m.set(c,{n:1,sx:p[1],sy:p[2],p,d})}}
  for(const e of m.values())l.push({x:e.sx/e.n,y:e.sy/e.n,n:e.n,p:e.p,d:e.d});
  cl={key,l};return l}
+const LF=['700 16px','600 14px','600 13px','400 13px'],LZ=[0,4.5,7,17];
+function names(g,z){
+ const used=[],free=(x,y,w,h)=>{for(const u of used)if(Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<(u[3]+h)/2)return false;used.push([x,y,w,h]);return true};
+ g.lineWidth=4;g.strokeStyle='#ffffffd9';
+ for(const l of G.labels){const[n,a,b,t]=l;if(z<LZ[t]||(t===0&&z>24))continue;const[x,y]=W2(a,b);if(x<-80||y<-20||x>WW+80||y>HH+20)continue;
+  g.font=LF[t]+' Outfit,system-ui,sans-serif';const w=l.w||(l.w=g.measureText(n).width),yy=t>1?y+20:y;if(!free(x,yy,w+10,20))continue;
+  g.fillStyle=t===1?'#0f6370':t===3?'#3f646b':'#07323b';g.strokeText(n,x,yy);g.fillText(n,x,yy)}
+ if(z>2.2)for(const[n,a,b]of G.routes){const[x,y]=W2(a,b);g.font='700 13px Outfit,system-ui,sans-serif';const w=g.measureText(n).width+12;if(x<-40||y<-20||x>WW+40||y>HH+20||!free(x,y,w+4,22))continue;
+  g.beginPath();g.roundRect?g.roundRect(x-w/2,y-10,w,20,5):g.rect(x-w/2,y-10,w,20);g.fillStyle='#a33a2c';g.fill();g.fillStyle='#fff';g.fillText(n,x,y+1)}
+}
 function draw(){if(!raf)raf=requestAnimationFrame(paintMap)}
 function paintMap(){
  raf=0;if(!G||$('map').hidden||!WW)return;keepView();
  const g=cx2,r=cv.width/WW,z=V.z;g.setTransform(r,0,0,r,0,0);g.fillStyle='#1b8f98';g.fillRect(0,0,WW,HH);
  g.setTransform(r*z,0,0,r*z,r*(WW/2-V.x*z),r*(HH/2-V.y*z));
  const f=(c,p)=>{g.fillStyle=c;g.fill(p,'evenodd')};
- f('#45b0b3',G.shallow);f('#f6ecd9',G.land);f('#ead9c3',G.urban);f('#cddfb0',G.park);f('#fbdca6',G.sand);
+ f('#45b0b3',G.shallow);f('#f6ecd9',G.land);f('#ead9c3',G.urban);f('#cddfb0',G.park);f('#fbdca6',G.sand);f('#cfc9c4',G.paved);
  const x0=V.x-WW/2/z,x1=V.x+WW/2/z,y0=V.y-HH/2/z,y1=V.y+HH/2/z;g.lineCap=g.lineJoin='round';
  const rd=(k,c,w)=>{g.strokeStyle=c;g.lineWidth=w/z;for(const e of G[k])if(e.c>x0&&e.a<x1&&e.d>y0&&e.b<y1)g.stroke(e.p)};
  const s=Math.min(2.4,Math.max(.6,z/9));
  if(z>5)rd('minor','#cdb89c',1.2*s);if(z>3)rd('street','#fff',2*s);rd('main','#fff',2.6*s);rd('highway','#e8836f',2.8*s);
+ if(z>2){rd('rail','#5d6b70',1.6*s);if(z>5){g.setLineDash([5/z,5/z]);rd('rail','#fff',.9*s);g.setLineDash([])}}
+ if(z>7){g.fillStyle='#c9ac8f';g.strokeStyle='#a98a6c';g.lineWidth=.8/z;for(const e of G.building)if(e.c>x0&&e.a<x1&&e.d>y0&&e.b<y1){g.fill(e.p);g.stroke(e.p)}}
  g.setTransform(r,0,0,r,0,0);
  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ if(z>=3)names(g,z);
  for(const q of clusters()){const[x,y]=W2(q.x,q.y);if(x<-30||y<-30||x>WW+30||y>HH+30)continue;
   if(q.n===1)g.drawImage(sprite(q.p.k,q.d?1:0),x-14,y-14,28,28);
   else{const R=13+Math.min(9,Math.log2(q.n)*1.4);g.beginPath();g.arc(x,y,R,0,7);g.fillStyle='#07424d';g.fill();g.lineWidth=2;g.strokeStyle='#ffb09c';g.stroke();g.fillStyle='#fff';g.font='700 13px Outfit,system-ui,sans-serif';g.fillText(q.n,x,y+1)}}
- g.font='700 15px Outfit,system-ui,sans-serif';g.lineWidth=4;g.strokeStyle='#ffffffd9';g.fillStyle='#07323b';if(z<9)for(const[n,a,b]of G.labels){const[x,y]=W2(a,b);g.strokeText(n,x,y-26);g.fillText(n,x,y-26)}
+ if(z<3)names(g,z);
  if(sel){const[x,y]=W2(sel[1],sel[2]);g.drawImage(sprite(sel.k,found(sel.k.k).has(sel[0])?1:0),x-19,y-19,38,38);g.beginPath();g.arc(x,y,23,0,7);g.lineWidth=4;g.strokeStyle='#c42a4c';g.stroke()}
 }
 function size(){if($('map').hidden)return;const b=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!b.width)return;WW=b.width;HH=b.height;cv.width=Math.round(WW*d);cv.height=Math.round(HH*d);if(!V.z)V.z=zmin();lim();draw()}
